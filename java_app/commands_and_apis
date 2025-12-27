@@ -1,0 +1,15 @@
+curl --location 'http://localhost:8080/login' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "username": "admin@example.com",
+  "password": "admin@123"
+}
+'
+
+curl --location --request POST 'http://localhost:8080/login-with-jwt' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Njc2QUFBRkIwMjdDODI1QkQ5QUJBQjc4QjIzNDA3MEU3MDI3NTJGNjI1Qjc1MkU1NUU1NUI0OEU2MDdFMzU4IiwiaWF0IjoxNzY2ODUzNDIwLCJleHAiOjE3NjY4NTcwMjB9.OKEiwXI8118Ug4Nkoz21Rx1gSVKX_o7R9_zqKAjX-ao'
+
+ rm -rf target
+ mvn clean package -U
+ docker-compose build
+ docker-compose up -d

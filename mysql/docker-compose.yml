@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mssql:
+    build: .
+    container_name: mssql-container
+    ports:
+      - "1433:1433"              # Maps container SQL Server port to host
+    env_file:
+      - .env                     # Load environment variables (SA_PASSWORD, etc.)
+    restart: unless-stopped
+    healthcheck:                 # Ensure container is ready before app connects
+      test: [ "CMD", "/opt/mssql-tools/bin/sqlcmd", "-S", "localhost", "-U", "SA", "-P", "${SA_PASSWORD}", "-Q", "SELECT 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  shared-network:
+    external: true
